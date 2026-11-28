@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10121a">
+  <meta name="description" content="GameTrack, ton espace personnel pour suivre ta collection de jeux et tes trophées.">
+  <title>GameTrack — Ton univers gaming</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a href="#accueil" class="logo" aria-label="GameTrack, accueil">GAME<span>TRACK</span></a>
+    <nav class="navigation" aria-label="Navigation principale">
+      <a href="#accueil" class="active">Accueil</a>
+      <a href="#collection">Ma collection</a>
+      <a href="#wishlist">Wishlist</a>
+      <a href="#statistics">Statistiques</a>
+    </nav>
+    <button class="profile profile-button" id="openProfileButton" type="button">
+      <span class="avatar" id="headerAvatar">G</span>
+      <span id="headerProfileName">Mon profil</span>
+    </button>
+  </header>
+
+  <main class="container" id="accueil">
+    <section class="welcome">
+      <div class="welcome-copy">
+        <p class="eyebrow">TON ESPACE GAMING</p>
+        <h1>Bienvenue sur <span>GameTrack</span></h1>
+        <p>Retrouve tes jeux, suis ta progression et complète tes objectifs.</p>
+      </div>
+      <div class="welcome-actions">
+        <button class="add-button" id="welcomeAddGame" type="button">＋ Ajouter un jeu</button>
+      </div>
+    </section>
+
+    <section class="stats" id="statistics" aria-label="Statistiques principales">
+      <article class="stat-card stat-purple">
+        <div class="stat-top"><span>Jeux possédés</span><span class="stat-icon">🎮</span></div>
+        <strong id="totalGames">0</strong><small>Dans ta collection</small>
+      </article>
+      <article class="stat-card stat-blue">
+        <div class="stat-top"><span>Jeux terminés</span><span class="stat-icon">✓</span></div>
+        <strong id="finishedGames">0</strong><small>Objectifs accomplis</small>
+      </article>
+      <article class="stat-card stat-cyan">
+        <div class="stat-top"><span>Trophées obtenus</span><span class="stat-icon">🏆</span></div>
+        <strong id="totalTrophies">0</strong><small>Sur tous tes jeux</small>
+      </article>
+      <article class="stat-card stat-gold">
+        <div class="stat-top"><span>Platine</span><span class="stat-icon">✦</span></div>
+        <strong id="platinumGames">0</strong><small>Jeux avec le trophée Platine</small>
+      </article>
+    </section>
+
+    <section class="section-block" id="advancedStatistics">
+      <div class="section-heading">
+        <div><p class="eyebrow">ANALYSE DE TA COLLECTION</p><h2>Tableau de bord</h2></div>
+        <span class="section-note">Mis à jour automatiquement</span>
+      </div>
+      <div class="stats secondary-stats">
+        <article class="stat-card compact-stat"><span>Progression moyenne</span><strong id="averageProgress">0 %</strong></article>
+        <article class="stat-card compact-stat"><span>Plateformes utilisées</span><strong id="platformCount">0</strong></article>
+        <article class="stat-card compact-stat"><span>🥉 Bronze obtenus</span><strong id="bronzeTrophies">0</strong></article>
+        <article class="stat-card compact-stat"><span>🥈 Argent obtenus</span><strong id="silverTrophies">0</strong></article>
+        <article class="stat-card compact-stat"><span>🥇 Or obtenus</span><strong id="goldTrophies">0</strong></article>
+        <article class="stat-card compact-stat"><span>🏆 Platine obtenus</span><strong id="platinumTrophies">0</strong></article>
+      </div>
+      <div class="advanced-stats-grid">
+        <article class="panel"><h3>État de ta collection</h3><div id="statusChart"></div></article>
+        <article class="panel"><h3>Répartition des plateformes</h3><div id="platformChart"></div></article>
+        <article class="panel"><h3>Répartition des trophées</h3><div id="trophyChart"></div></article>
+        <article class="panel progress-panel"><h3>Progression globale</h3><div class="big-progress"><strong id="globalProgress">0 %</strong><span>de progression moyenne</span></div><div class="progress-track"><div class="progress-fill" id="globalProgressBar"></div></div><p class="muted" id="globalProgressText">Ajoute des jeux pour commencer ton suivi.</p></article>
+      </div>
+    </section>
+
+    <section class="section-block" id="collection">
+      <div class="section-heading">
+        <div><p class="eyebrow">TON PARCOURS</p><h2>Ma collection</h2><p class="section-description">Tous tes jeux réunis au même endroit.</p></div>
+        <button class="add-button" id="addGameButton" type="button">＋ Ajouter un jeu</button>
+      </div>
+      <div class="toolbar">
+        <label class="search-box"><span>⌕</span><input id="gameSearch" type="search" placeholder="Rechercher un jeu..." autocomplete="off"></label>
+        <select id="statusFilter" aria-label="Filtrer par statut">
+          <option value="all">Tous les statuts</option><option value="À commencer">À commencer</option><option value="En cours">En cours</option><option value="Terminé">Terminé</option>
+        </select>
+        <select id="platformFilter" aria-label="Filtrer par plateforme"><option value="all">Toutes les plateformes</option></select>
+        <select id="sortGames" aria-label="Trier les jeux">
+          <option value="recent">Plus récemment ajoutés</option><option value="name-asc">Nom (A à Z)</option><option value="name-desc">Nom (Z à A)</option><option value="progress-desc">Progression décroissante</option><option value="progress-asc">Progression croissante</option>
+        </select>
+      </div>
+      <div class="collection-count" id="collectionCount">0 jeu</div>
+      <div class="game-grid" id="gameGrid"><p class="empty-message">Chargement de ta collection...</p></div>
+    </section>
+
+    <section class="section-block" id="wishlist">
+      <div class="section-heading">
+        <div><p class="eyebrow">TES ENVIES</p><h2>Ma wishlist</h2><p class="section-description">Les prochains jeux que tu aimerais découvrir.</p></div>
+        <button class="add-button" id="addWishlistButton" type="button">＋ Ajouter à la wishlist</button>
+      </div>
+      <div class="wishlist-grid" id="wishlistGrid"><p class="empty-message">Ta wishlist est vide pour le moment.</p></div>
+    </section>
+
+    <section class="section-block community-section">
+      <div class="section-heading"><div><p class="eyebrow">BIENTÔT SUR GAMETRACK</p><h2>Espace communauté</h2><p class="section-description">Les profils d'amis, défis et classements seront ajoutés lorsque GameTrack disposera d'un système de comptes et de synchronisation.</p></div></div>
+      <div class="community-preview"><span class="community-icon">👥</span><div><strong>Joue, progresse et compare tes trophées</strong><p>Cette partie est préparée pour une future version en ligne. Pour le moment, tes données restent enregistrées sur cet appareil.</p></div><span class="coming-soon">À venir</span></div>
+    </section>
+
+    <section class="section-block backup-section">
+      <div><p class="eyebrow">TES DONNÉES</p><h2>Sauvegarde</h2><p class="section-description">Exporte une copie de ta collection et de ta wishlist pour ne pas perdre tes données.</p></div>
+      <div class="backup-actions"><button class="secondary-button" id="exportDataButton" type="button">↓ Exporter mes données</button><label class="secondary-button import-label" for="importDataInput">↑ Importer une sauvegarde</label><input id="importDataInput" type="file" accept="application/json,.json" hidden></div>
+    </section>
+  </main>
+
+  <footer><p>GameTrack © 2026 — Ton univers gaming.</p><span>Version locale</span></footer>
+
+  <dialog id="gameDialog" class="app-dialog">
+    <form id="gameForm">
+      <div class="dialog-heading"><div><p class="eyebrow">TA COLLECTION</p><h2 id="gameDialogTitle">Ajouter un jeu</h2></div><button type="button" class="icon-close" id="closeGameX" aria-label="Fermer">×</button></div>
+      <label for="gameName">Nom du jeu</label><input id="gameName" name="name" type="text" maxlength="60" placeholder="Ex. : Subnautica" required>
+      <label for="gamePlatform">Plateforme</label><input id="gamePlatform" name="platform" type="text" maxlength="40" placeholder="Ex. : PS4" list="platformSuggestions" required>
+      <datalist id="platformSuggestions"><option value="PS5"><option value="PS4"><option value="PS3"><option value="Xbox Series X|S"><option value="Xbox One"><option value="PC"><option value="Nintendo Switch"></datalist>
+      <label for="gameStatus">Statut</label><select id="gameStatus" name="status" required><option value="À commencer">À commencer</option><option value="En cours">En cours</option><option value="Terminé">Terminé</option></select>
+      <label for="gameProgress">Progression (%)</label><input id="gameProgress" name="progress" type="number" min="0" max="100" step="1" value="0" required>
+      <label for="gameImage">Jaquette du jeu (facultatif)</label><input id="gameImage" name="image" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+      <div id="gameImagePreview" class="image-preview" hidden><span>Aperçu de la jaquette</span><img id="gameImagePreviewImg" alt="Aperçu de la jaquette"></div>
+      <p class="form-hint">L'image est redimensionnée pour limiter l'espace utilisé.</p>
+      <div class="dialog-actions"><button type="button" class="secondary-button" id="cancelGameButton">Annuler</button><button type="submit" class="add-button">Enregistrer</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="trophyDialog" class="app-dialog wide-dialog">
+    <div class="dialog-heading"><div><p class="eyebrow">OBJECTIFS ET RÉCOMPENSES</p><h2 id="trophyDialogTitle">Guide des trophées</h2></div><button type="button" class="icon-close" id="closeTrophyX" aria-label="Fermer">×</button></div>
+    <div id="trophyProgress"></div><div id="trophyList"></div>
+    <div class="form-divider"></div><h3>Ajouter un trophée</h3>
+    <form id="trophyForm">
+      <label for="trophyName">Nom du trophée</label><input id="trophyName" type="text" maxlength="100" required>
+      <label for="trophyDescription">Comment l'obtenir ?</label><textarea id="trophyDescription" maxlength="1000" rows="3" required></textarea>
+      <label for="trophyType">Catégorie du trophée</label><select id="trophyType" required><option value="Bronze">Bronze</option><option value="Argent">Argent</option><option value="Or">Or</option><option value="Platine">Platine</option></select>
+      <label class="check-label"><input id="trophySecret" type="checkbox"> Trophée secret</label>
+      <label class="check-label"><input id="trophyObtained" type="checkbox"> Trophée déjà obtenu</label>
+      <div class="dialog-actions"><button type="button" class="secondary-button" id="closeTrophyButton">Fermer</button><button type="submit" class="add-button">Ajouter le trophée</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="wishlistDialog" class="app-dialog">
+    <form id="wishlistForm">
+      <div class="dialog-heading"><div><p class="eyebrow">TES PROCHAINS JEUX</p><h2>Ajouter à la wishlist</h2></div><button type="button" class="icon-close" id="closeWishlistX" aria-label="Fermer">×</button></div>
+      <label for="wishlistName">Nom du jeu</label><input id="wishlistName" maxlength="60" required placeholder="Nom du jeu">
+      <label for="wishlistPlatform">Plateforme souhaitée</label><input id="wishlistPlatform" maxlength="40" placeholder="Ex. : PS5">
+      <label for="wishlistNote">Note (facultatif)</label><textarea id="wishlistNote" rows="3" maxlength="300" placeholder="Pourquoi veux-tu ce jeu ?"></textarea>
+      <div class="dialog-actions"><button type="button" class="secondary-button" id="cancelWishlistButton">Annuler</button><button type="submit" class="add-button">Ajouter</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="profileDialog" class="app-dialog">
+    <form id="profileForm">
+      <div class="dialog-heading"><div><p class="eyebrow">PERSONNALISATION</p><h2>Mon profil</h2></div><button type="button" class="icon-close" id="closeProfileX" aria-label="Fermer">×</button></div>
+      <label for="profileName">Pseudo</label><input id="profileName" maxlength="24" placeholder="Mon pseudo" required>
+      <label for="profileBio">Présentation</label><textarea id="profileBio" maxlength="180" rows="3" placeholder="Quelques mots sur ton univers gaming..."></textarea>
+      <div class="dialog-actions"><button type="button" class="secondary-button" id="cancelProfileButton">Annuler</button><button type="submit" class="add-button">Enregistrer le profil</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
